@@ -4,7 +4,7 @@
 
 Pluribus 为扑克训练工具和策略研究团队提供一套完整的六人桌无限注德州扑克解决方案。以每人 **100 BB** 为标准桌型，团队可以直接使用算好的全套蓝图，在自己的环境里训练策略，或委托河牌研究所为新的桌型重新训练。
 
-**[咨询方案与交付][contact] · [体验手牌实验室][lab]**
+**[咨询方案与交付][contact] · [体验手牌实验室][lab] · [按手复盘（15 美元 / 1,000 手）][pricing]**
 
 A complete poker strategy solution for six-max no-limit hold’em. Choose a precomputed strategy blueprint, train your own with the source code and technical support, or commission a new blueprint for a different stack depth or player count.
 
@@ -15,8 +15,7 @@ A complete poker strategy solution for six-max no-limit hold’em. Choose a prec
 | 直接使用现成策略 | 标准六人桌的全套预计算蓝图，可在自己的复盘或训练工具里读取各局面的动作频率。 | **$3,999** |
 | 掌握蓝图训练流程 | 计算 Pluribus 蓝图策略的全套训练源代码，含一个月训练技术支持，期间合计 **10 人时**。 | **$14,999** |
 | 为新的桌型训练策略 | 按指定的起始筹码深度或参赛人数重新训练，包含训练服务器费用。此价适用于最多六人，七人及以上仍在研究，请单独咨询。 | **$2,199 / 次** |
-
-只需复盘已有牌谱，也可以按手使用托管服务，**$15 / 1,000 手**。实例收到申请后按需启动，开通可能需要一天。[查看完整报价][pricing]
+| 按手复盘 | 提交已有牌谱，查看各个合法动作的策略频率。收到申请后按需启动实例，开通可能需要一天。 | **15 美元 / 1,000 手** |
 
 ## 一手牌看懂策略
 
