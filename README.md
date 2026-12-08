@@ -17,15 +17,37 @@ A complete poker strategy solution for six-max no-limit hold’em. Choose a prec
 | 为新的桌型训练策略 | 按指定的起始筹码深度或参赛人数重新训练，包含训练服务器费用。此价适用于最多六人，七人及以上仍在研究，请单独咨询。 | **$2,199 / 次** |
 | 按手复盘 | 提交已有牌谱，查看各个合法动作的策略频率。收到申请后按需启动实例，开通可能需要一天。 | **15 美元 / 1,000 手** |
 
-## 一手牌看懂策略
+## 经典局面的 13×13 策略热力图
 
-六人桌，按钮位拿 **A♠ K♥** 加注，大盲跟注。翻牌 **K♣ 7♦ 2♠** 双方过牌。转牌发出 **9♣**，大盲再次过牌。面对 **5.5 BB** 的底池，按钮位会打多大？
+**大盲怎样防守按钮位的 2.5 BB 开池？** 六人桌，每人起始 100 BB。小盲弃牌后，大盲再补 1.5 BB 就能看翻牌。本地蓝图中，**A5s（同花 A5）跟注 55.69%、再加注 44.31%**；同一局面的 AA 总是再加注。
 
-这手实测回放中，Pluribus 以 **69.58%** 的频率下注两倍底池，以 **29.96%** 的频率下注一个底池。训练工具可以据此展示同一局面下多种下注尺度的使用频率。
+![大盲对按钮位开池的 169 类起手牌热力图。蓝色为弃牌，青色为跟注，黄、红色为不同再加注尺度，紫色为全下。](assets/ranges/bb-defense.png)
 
-[![转牌实测动作分布：下注 11 BB 占 69.58%，下注 5.5 BB 占 29.96%，下注 2.75 BB 占 0.40%，过牌占 0.06%。](assets/pluribus-turn-replay.png)][demo]
+每格对应一类底牌，色带宽度表示动作频率。对角线是对子，上三角是同花牌（s），下三角是非同花牌（o）。翻前三图各枚举了全部 **1,326 种**具体底牌组合，再归入 169 格。加注尺度按本街总投入计算，全下单独着色。
 
-手牌实验室另有四个历史训练局面，各提供两组可对照的底牌。例如在「转牌发出第三张黑桃」中，可以把 6♠ 5♠ 换成 6♣ 5♣，观察同一条行动线上成花与未成对手牌的策略差异。[打开手牌实验室][lab]
+<details>
+<summary><strong>对比前位与按钮位：同一手 K9o，为什么换个位置就能打？</strong></summary>
+
+前位（UTG）行动时身后有五人，按钮位（BTN）在前三家弃牌后只需面对两名盲注玩家。这份蓝图里，K9o 在前位总是弃牌，在按钮位总是加注，其中 **93.33%** 的频率选择加注至 2.5 BB 或更小。可以对照两图中下三角的 K9o 一格。
+
+![前位率先入池：六人桌 100 BB，UTG 的 169 类起手牌策略。](assets/ranges/utg-open.png)
+
+![按钮位率先入池：前三家弃牌后，BTN 的 169 类起手牌策略。](assets/ranges/btn-open.png)
+
+</details>
+
+<details>
+<summary><strong>翻牌持续下注：K♣ 7♦ 2♠ 上，按钮位拿同花 A4 怎么打？</strong></summary>
+
+按钮位加注至 2.5 BB，大盲跟注，翻牌后过牌，底池为 **5.5 BB**。在这个三色牌面上，**A♥4♥** 总是下注，而 **A♠4♠** 以 **51.37%** 的频率过牌。图中的 A4s 汇总所有合法同花组合，过牌频率为 **38.53%**。
+
+![按钮位在 K♣ 7♦ 2♠ 上的持续下注热力图，显示过牌及各下注尺度。灰色斜纹为该起手牌在翻前从未选择此开池尺度。](assets/ranges/btn-flop-k72r.png)
+
+扣除三张公共牌后，计算遍历全部 **1,176 种**合法底牌组合。按钮位以正概率开到 2.5 BB 的有 **548 种，覆盖 96 类**。格内按各花色组合采用该翻前动作的概率加权；其余 73 类以灰色斜纹标出。
+
+</details>
+
+[打开手牌实验室，比较更多局面][lab]
 
 ## 对战表现与研究起源
 
@@ -35,7 +57,6 @@ A complete poker strategy solution for six-max no-limit hold’em. Choose a prec
 
 **联系河牌研究所**　微信 `steph_chen99` · [snowlong2013@gmail.com](mailto:snowlong2013@gmail.com) · [官网咨询表单][contact]
 
-[demo]: https://riverbed-poker-api.andyafter.chatgpt.site/
 [lab]: https://riverbed-poker-api.andyafter.chatgpt.site/#lab
 [pricing]: https://riverbed-poker-api.andyafter.chatgpt.site/#pricing
 [contact]: https://riverbed-poker-api.andyafter.chatgpt.site/#access
